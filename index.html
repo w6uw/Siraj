@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جاري التحويل...</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+    animation:fadeIn 1s ease-in-out;
+}
+
+h2{
+    margin-bottom:20px;
+    font-weight:normal;
+    letter-spacing:1px;
+}
+
+.circle{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:conic-gradient(#00f2ff 0deg, #00f2ff 0deg, rgba(255,255,255,0.1) 0deg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+    transition:0.3s;
+}
+
+.inner{
+    width:90px;
+    height:90px;
+    background:#111;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.note{
+    margin-top:20px;
+    font-size:14px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>جاري تحويلك إلى رابط التحميل...</h2>
+    <div class="circle" id="progressCircle">
+        <div class="inner" id="count">5</div>
+    </div>
+    <div class="note">يرجى الانتظار قليلاً ⏳</div>
+</div>
+
+<script>
+let timeLeft = 5;
+let countElement = document.getElementById("count");
+let circle = document.getElementById("progressCircle");
+
+let totalTime = 5;
+let interval = setInterval(() => {
+
+    timeLeft--;
+    countElement.textContent = timeLeft;
+
+    let progress = ((totalTime - timeLeft) / totalTime) * 360;
+    circle.style.background = `conic-gradient(#00f2ff ${progress}deg, rgba(255,255,255,0.1) ${progress}deg)`;
+
+    if(timeLeft <= 0){
+        clearInterval(interval);
+        window.location.href = "https://www.mediafire.com/file/gl7z51ane95ad20/base.apk/file";
+    }
+
+},1000);
+</script>
+
+</body>
+</html>
